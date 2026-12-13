@@ -1,5 +1,7 @@
 # AutopilotOverlay
 
+> Part of **[Autopilot V2: from box to desk](https://github.com/AdytaNL/autopilot-v2)**, a chain of five small parts that takes a new Windows laptop from the box to the desk.
+
 **A calm, fullscreen "your device is being set up" screen for the first sign-in after Windows
 Autopilot device preparation. The user sees a countdown; behind it, the device finishes itself.
 It waits until the essential apps and policies are on the device, or until a maximum time has
