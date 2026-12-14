@@ -10,7 +10,7 @@ join), but not this code. Each step points to the setup of the repository that h
 | Naming authority | [intune-naming-authority](https://github.com/AdytaNL/intune-naming-authority) | A unique computer name, active after the restart |
 | Staging category | [intune-staging-category](https://github.com/AdytaNL/intune-staging-category) | Apps that can wait are held back until the end of the deployment |
 | TriggerWHfB | [trigger-whfb](https://github.com/AdytaNL/trigger-whfb) | Windows Hello for Business starts after the restart |
-| AutopilotOverlay | [autopilot-overlay](https://github.com/AdytaNL/autopilot-overlay) | A full-screen status screen at the first sign-in, one restart at the end |
+| AutopilotOverlay | [autopilot-overlay](https://github.com/AdytaNL/autopilot-overlay) | A full-screen status screen straight after OOBE, without a second sign-in; one restart at the end |
 
 What runs in which phase is in the section "The full chain" of each README. In short: the three
 platform scripts, the overlay and the apps that must be there before the first sign-in are

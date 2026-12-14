@@ -7,6 +7,8 @@ Autopilot device preparation. The user sees a countdown; behind it, the device f
 It waits until the essential apps and policies are on the device, or until a maximum time has
 passed, and then restarts the device once.**
 
+The sign-in during OOBE carries straight through to Windows: no second sign-in, and the overlay starts right away.
+
 Think of it as the curtain in a theatre: the audience sees a closed curtain, while behind it
 apps arrive, policies land and a list of checks turns green. When the curtain goes up, the device
 is ready for work.
@@ -84,7 +86,7 @@ works on its own. Used together, this is what runs in each phase:
 | | `Set-ComputerName.ps1` ([intune-naming-authority](https://github.com/AdytaNL/intune-naming-authority)) | Platform script, **selected** | Azure Function: claims a unique computer name. The new name takes effect at the restart in phase 3 |
 | | `Invoke-SetStaging.ps1` ([intune-staging-category](https://github.com/AdytaNL/intune-staging-category)) | Platform script, **selected** | Automation runbook webhook, `Set`: the device gets the category `Staging` |
 | | AutopilotOverlay ([autopilot-overlay](https://github.com/AdytaNL/autopilot-overlay)) and the apps that must be there before the first sign-in, for example Microsoft 365 Apps | Win32 apps, **selected** | |
-| **2. First sign-in** | AutopilotOverlay: a full-screen status screen that waits until every check in `overlay.ini` is green | Already installed in phase 1 | |
+| **2. First sign-in** | AutopilotOverlay: a full-screen status screen that starts straight after OOBE, without a second sign-in, and waits until every check in `overlay.ini` is green | Already installed in phase 1 | |
 | | The apps the overlay waits for, for example a browser and TriggerWHfB ([trigger-whfb](https://github.com/AdytaNL/trigger-whfb)) | Assigned to the device group, **not selected**, and **without** the `Staging` filter | |
 | **3. All checks green** (or, as a fallback, the countdown reaches `MinimumSeconds`) | AutopilotOverlay | | Runbook webhook `Clear` (`[StagingWebhook]`): the category `Staging` is removed. Then one restart |
 | | Apps that can wait | Assigned with the `Staging` filter in Exclude mode | Arrive at the next check-in after `Clear` |
