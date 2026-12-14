@@ -180,7 +180,7 @@ Files on the device, in `C:\ProgramData\AutopilotOverlay`:
 
 | File | Meaning |
 |---|---|
-| `installed.flag` | The installer got this far. The watchdog only acts when it exists. |
+| `installed.flag` | The installer got this far. As long as the overlay has not completed, the watchdog only acts when it exists; after completion or recovery it no longer checks it. |
 | `state.json` | The state of the overlay (see below). Stays after the cleanup and after an uninstall: [trigger-whfb](https://github.com/AdytaNL/trigger-whfb) reads `completedUtc` and `recoveredUtc`. |
 | `completed.flag` | Not written by these scripts. When it exists, the overlay, the cleanup and trigger-whfb treat the device as completed. The cleanup and the uninstall keep it. |
 | `state.corrupt-<date-time>.json` | Only if `state.json` was ever empty or unreadable. |
@@ -362,7 +362,7 @@ needed: the path contains the tenant ID.
 | `installedUtc` | Installer | Start of the watchdog's recovery window. When it is empty, unreadable or in the future, the watchdog logs it and sets it to the current time. |
 | `completedUtc` | Overlay | Completed normally. **Once set, never overwritten.** |
 | `recoveredUtc` | Watchdog | Recovery performed. **Once set, never overwritten.** |
-| `webhookSentUtc` / `webhookSource` | Overlay or watchdog | Whether and by whom `[Webhook]` was called (`overlay` or `watchdog`). Prevents a second call. |
+| `webhookSentUtc` / `webhookSource` | Overlay or watchdog | Whether and by whom `[Webhook]` was called (`overlay` or `watchdog`). Prevents a second call, as long as it could be written: if the call succeeds but writing the field fails, the watchdog calls the webhook again at the next startup. The same holds for `stagingClearedUtc`. |
 | `recoveryReason` | Watchdog | Always `OverlayNotCompletedWithinWindow`. |
 | `lastError` | Overlay | Last fatal error. |
 | `stagingClearedUtc` | Overlay or watchdog | When `[StagingWebhook]` succeeded. |
@@ -388,7 +388,8 @@ first renamed to `state.corrupt-<date-time>.json`; the overlay (as the user) can
 rebuilds it in place. A `state.json` that cannot be read at all (locked, no permission) is left as
 it is and never stops a script: the overlay starts and runs on its timer (`completed.flag` is the
 fallback), the watchdog logs it and tries again at the next startup, and the cleanup does nothing
-until it can read the file.
+until it can read the file, unless `completed.flag` exists. In that case the cleanup runs on the flag
+and, because it cannot see open webhooks, removes the watchdog and its files as well.
 
 ## Watchdog and cleanup
 
