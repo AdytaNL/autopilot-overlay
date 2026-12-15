@@ -234,10 +234,15 @@ and [trigger-whfb README, Requirements](https://github.com/AdytaNL/trigger-whfb/
   Boolean, `True`.
 - A policy that turns Windows Hello for Business on for the users, for example an Account
   Protection policy.
-- Look at the tenant-wide setting under **Devices** > **Enrollment** > **Windows** > **Windows Hello
-  for Business** ("Configure Windows Hello for Business": Enabled, Disabled or Not configured)
-  ([Microsoft Learn](https://learn.microsoft.com/intune/device-security/identity-protection/configure-tenant-wide-policy)),
-  and write down what it is set to.
+- Set the tenant-wide setting under **Devices** > **Enrollment** > **Windows** > **Windows Hello
+  for Business** ("Configure Windows Hello for Business") to **Disabled**
+  ([Microsoft Learn](https://learn.microsoft.com/intune/device-security/identity-protection/configure-tenant-wide-policy)).
+  With **Not configured**, Intune does not control Windows Hello during enrollment ("Any existing
+  Windows Hello for Business settings on Windows devices don't change"), and Windows can start the
+  Windows Hello setup at the first sign-in, before the setting above has arrived. With **Disabled**,
+  the enrollment policy does not start it; the policy for the users and TriggerWHfB turn it on after
+  the restart. Learn lists that policy as the way to manage Windows Hello "on discrete groups of
+  devices" after enrollment.
 
 Device preparation does not wait for policies: "The policies might be applied either during the
 deployment or after the deployment finishes."
@@ -306,7 +311,12 @@ preparation: Device preparation policies** > **Create** > **User Driven**
   the user in and goes to the desktop. Without the overlay installed, that desktop has no overlay.
 - **Show link to diagnostics:** your choice.
 - **Allowed Applications** (up to 25): Microsoft 365 Apps and AutopilotOverlay.
-- **Allowed Scripts** (up to 10): the registration, naming and staging scripts.
+- **Allowed Scripts** (up to 10): the registration, naming and staging scripts. Your own setup
+  scripts can be added next to them; they are not part of the chain. Examples: a script that hides
+  the privacy screens of the out-of-box experience (registry values under
+  `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE`, such as `DisablePrivacyExperience`), or a
+  script that removes preinstalled apps. Assign them to the device group from step 1, like the
+  chain scripts.
 - **Assignments:** the user group from step 1.
 
 Do not select the browser and TriggerWHfB: the overlay waits for them during the first sign-in.
