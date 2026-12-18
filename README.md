@@ -160,7 +160,7 @@ holds the signed-in user, and the JSON body with the device name and device ID i
 At 16:22:58 every check turns green. The timer jumps to `MinimumSeconds` (two minutes here), and
 the overlay calls the webhooks in the background, asking the runbook to clear `Staging`. Three
 seconds later, at 16:23:01, the `Clear` call has been accepted. The checks keep running every 30
-seconds; the next round, at 16:23:29, lists all four once more. At 16:25:01, exactly two minutes
+seconds; the next round, at 16:23:29, lists all four once more. At 16:25:01, just over two minutes
 after the green light, the clock reaches zero. Then the step that matters most: the overlay writes `completedUtc` to `state.json`
 and reads it back. Only when that worked does it schedule the restart, ten seconds later. If
 `completedUtc` is not on disk, there is no restart and the overlay comes back at the next sign-in.
@@ -440,8 +440,8 @@ except `state*`, `installed.flag` and `completed.flag`, and then its own task. T
 `HKLM\SOFTWARE\Microsoft\Active Setup\Installed Components\{AutopilotOverlay}` with a `StubPath`
 and a `Version`. At sign-in, Windows compares this key with the same key under HKCU; when the HKCU
 key is missing, it runs the `StubPath` once for that user and creates the HKCU key. Explorer
-processes Active Setup before the desktop appears, so the overlay is there before the user can do
-anything.
+processes Active Setup before the desktop appears, and the launcher does not hold up the sign-in, so
+the overlay covers the desktop a few seconds after it appears.
 
 **A VBScript launcher.** `wscript.exe` starts PowerShell with a hidden window and returns at once,
 so no console window flashes and sign-in does not wait for the script.

@@ -64,8 +64,8 @@ In the Intune admin center, go to **Apps** > **All Apps** > **Create**, select t
 | Assignment | Required, only to the device group of your device preparation policy |
 
 **Do not assign the app to groups with devices that are already in use.** On a device that never had
-the overlay, it appears at the next sign-in, blocks the screen for the full countdown and restarts
-the device. Device preparation adds each new device to its device group; Intune requires the apps
+the overlay, it appears at the next sign-in, blocks the screen, counts down and restarts the
+device. Device preparation adds each new device to its device group; Intune requires the apps
 of the policy to be assigned to that group
 ([Microsoft Learn](https://learn.microsoft.com/autopilot/device-preparation/tutorial/user-driven/entra-join-assign-apps-scripts)).
 Devices stay members of that group afterwards unless you remove them, so keep the group for
